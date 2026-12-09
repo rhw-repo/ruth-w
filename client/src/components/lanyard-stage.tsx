@@ -51,11 +51,11 @@ function LanyardStage({ className }: Readonly<LanyardStageProps>): JSX.Element {
             <Lanyard
               frontImage="/lanyard_image.webp"
               cardColor="#fafafa"
-              name="Ruth Westnidge"
-              role="Software Developer"
+              name="DRAG ME!"
+              role="I will bounce around!"
               anchor="center"
               size={0.75}
-              strapLength={0.15}
+              strapLength={0.2}
               strapColor="#8a3b25"
             />
             <OnMounted
