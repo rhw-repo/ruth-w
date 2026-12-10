@@ -10,10 +10,7 @@ import {
 import { tv } from "tailwind-variants/lite";
 import { cn } from "@/lib/utils";
 
-// Adapted from React Bits' Specular Button: the same WebGL rim light, rendered on a
-// link (<a>) rather than a <button>, so it can navigate and download files.
-// Changes from the original: link semantics, rem units, tv() classes, a CSS border
-// fallback when WebGL is unavailable, and the shine stays still under reduced motion.
+// Adapted from the React Bits Specular Button component.
 // Copyright (c) 2026 David Haz. MIT + Commons Clause: https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md
 
 type SpecularLinkSize = "sm" | "md" | "lg";
