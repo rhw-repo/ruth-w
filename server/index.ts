@@ -1,6 +1,12 @@
-import express, { type Express, type Request, type Response } from "express";
+import express, {
+  type Express,
+  type NextFunction,
+  type Request,
+  type Response,
+} from "express";
 import helmet from "helmet";
 import cors from "cors";
+import * as Sentry from "@sentry/node";
 import { connectToDatabase } from "./db.ts";
 import { ProjectModel } from "./models/project.ts";
 import { ProfileModel } from "./models/profile.ts";
@@ -40,6 +46,19 @@ app.get("/api/profile", async (_req: Request, res: Response) => {
     return;
   }
   res.json(profile);
+});
+
+app.use("/api", (_req: Request, res: Response) => {
+  res.status(404).json({ error: "Not found" });
+});
+
+app.use((err: unknown, _req: Request, res: Response, next: NextFunction) => {
+  if (res.headersSent) {
+    next(err);
+    return;
+  }
+  Sentry.captureException(err);
+  res.status(500).json({ error: "Something went wrong" });
 });
 
 await connectToDatabase();
