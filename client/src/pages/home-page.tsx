@@ -26,7 +26,6 @@ const hero = tv({
       "max-lg:order-4 hero-split:col-start-2 hero-split:row-span-2 hero-split:row-start-1",
   },
 });
-
 const heroStyles = hero();
 
 const projects = tv({
@@ -36,7 +35,6 @@ const projects = tv({
     grid: "grid gap-8",
   },
 });
-
 const projectStyles = projects();
 
 function ProjectList(): JSX.Element {
